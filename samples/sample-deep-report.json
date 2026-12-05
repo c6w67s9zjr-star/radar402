@@ -1,0 +1,309 @@
+{
+    "cacheHit": false,
+    "card": {
+        "fdvUsd": 4245177755.0,
+        "liquidityUsd": 84613.18,
+        "pairAgeDays": 823.46,
+        "pairCount": 30,
+        "priceUsd": 1.000099,
+        "signals": [
+            {
+                "detail": "No honeypot flag from GoPlus/honeypot.is.",
+                "id": "honeypot",
+                "label": "Honeypot",
+                "points": 0.0,
+                "value": "not flagged"
+            },
+            {
+                "detail": "Top-10 wallet share is within the normal range.",
+                "id": "top10_concentration",
+                "label": "Top-10 holder concentration",
+                "points": -0.0,
+                "value": "20.7%"
+            },
+            {
+                "detail": "Shallow DEX liquidity \u2014 exits are expensive and price is easy to move.",
+                "id": "liquidity",
+                "label": "Liquidity depth",
+                "points": -5.0,
+                "value": "$84613"
+            },
+            {
+                "detail": "Sell tax is low.",
+                "id": "sell_tax",
+                "label": "Sell tax",
+                "points": -0.0,
+                "value": "0.0%"
+            },
+            {
+                "detail": "Buy tax is low.",
+                "id": "buy_tax",
+                "label": "Buy tax",
+                "points": -0.0,
+                "value": "0.0%"
+            },
+            {
+                "detail": "Proxy contract \u2014 logic can be upgraded by the owner.",
+                "id": "proxy",
+                "label": "Proxy contract",
+                "points": -3.0,
+                "value": "present"
+            },
+            {
+                "detail": "Contract source is verified/open.",
+                "id": "open_source",
+                "label": "Contract verified/open-source",
+                "points": 0.0,
+                "value": "yes"
+            },
+            {
+                "detail": "Pair has meaningful history.",
+                "id": "pair_age",
+                "label": "Pair age",
+                "points": -0.0,
+                "value": "823.5 days"
+            },
+            {
+                "detail": "Trading activity is proportionate to liquidity.",
+                "id": "vol_liq_ratio",
+                "label": "Volume/liquidity (24h)",
+                "points": -0.0,
+                "value": "0.35"
+            },
+            {
+                "detail": "Holder base is broad.",
+                "id": "holder_count",
+                "label": "Holder count",
+                "points": -0.0,
+                "value": "13102537"
+            },
+            {
+                "detail": "Deployer 0x6aAFF8af0ae8017725312C388bA3745dfE91185B identified, but prior-launch history is not available from keyless sources on this chain \u2014 no penalty applied.",
+                "id": "deployer_history",
+                "label": "Deployer track record",
+                "points": 0.0,
+                "value": "identified, history unavailable"
+            },
+            {
+                "detail": "Simulated sell (transfer of 5% of a top holder's balance to the pair) executed successfully via eth_call from 0xb026ba5501c9fcdb5b4b746c37e349cd61b81b22.",
+                "id": "sell_simulation",
+                "label": "Live sell simulation (ours)",
+                "points": 0.0,
+                "value": "sell executed in simulation"
+            }
+        ],
+        "txns24h": 286,
+        "volume24hUsd": 29610.45
+    },
+    "chain": "base",
+    "confidence": 0.9,
+    "degraded": false,
+    "disclaimer": "Deep heuristic report built from public keyless sources (DexScreener, GoPlus, honeypot.is, RugCheck, Blockscout, public RPC incl. our own sell simulation). Sections marked unavailable could not be verified keyless and were not fabricated. Not financial advice.",
+    "generatedAt": 1796425796,
+    "name": "USD Coin",
+    "paidVia": "demo",
+    "priceUsd": "0.09",
+    "report": "deep",
+    "score": 92,
+    "sections": {
+        "contract": {
+            "admin": null,
+            "bytecodeBytes": 1852,
+            "implementation": null,
+            "isProxy": true,
+            "kind": "evm",
+            "owner": "0x3abd6f64a422225e61e435bae41db12096106df7",
+            "privileges": [
+                {
+                    "present": true,
+                    "privilege": "proxy (goplus flag)",
+                    "source": "goplus"
+                }
+            ],
+            "proxyType": "goplus-flagged (mechanism not identified keyless)",
+            "sourceVerified": true,
+            "status": "ok"
+        },
+        "coverage": {
+            "checks": [
+                {
+                    "check": "micro_card_signals",
+                    "status": "ran"
+                },
+                {
+                    "check": "holder_table",
+                    "status": "ran"
+                },
+                {
+                    "check": "deployer_history",
+                    "reason": "no keyless deployer history on this chain",
+                    "status": "unavailable"
+                },
+                {
+                    "check": "sell_simulation",
+                    "status": "ran"
+                },
+                {
+                    "check": "lp_lock_verification",
+                    "reason": "lock state unknown from keyless sources",
+                    "status": "unavailable"
+                },
+                {
+                    "check": "contract_deep_checks",
+                    "status": "ran"
+                },
+                {
+                    "check": "wash_trading_metrics",
+                    "status": "ran"
+                }
+            ],
+            "engineConfidence": 0.9,
+            "llmSummary": "off",
+            "sourcesFailed": [],
+            "sourcesUsed": [
+                "dexscreener",
+                "goplus",
+                "honeypot.is",
+                "sell_simulation"
+            ],
+            "status": "ok"
+        },
+        "deployer": {
+            "creatorSharePct": 0.0,
+            "deployer": "0x6aAFF8af0ae8017725312C388bA3745dfE91185B",
+            "historySource": null,
+            "owner": "0x4fc7850364958d97b4d3f5a08f79db2493f8ca44",
+            "priorDead": null,
+            "priorLaunches": null,
+            "priorTokens": [],
+            "reason": "Deployer identified, but prior-launch history is not available keyless on this chain (Blockscout covers ethereum/optimism; RugCheck covers Solana).",
+            "sameCreatorHoneypots": 0,
+            "status": "partial"
+        },
+        "holders": {
+            "distribution": {
+                "burnPct": -0.0,
+                "contractsPct": 7.63,
+                "holdersListed": 10,
+                "top100Pct": 28.35,
+                "top10Pct": 28.35,
+                "top1Pct": 7.63,
+                "top25Pct": 28.35,
+                "top50Pct": 28.35,
+                "top5Pct": 18.9
+            },
+            "reason": "Only GoPlus's top-10 holder rows are available keyless on this chain; the full top-100 needs an explorer API (Blockscout covers ethereum/optimism only).",
+            "source": "goplus_top10",
+            "status": "partial",
+            "table": [
+                {
+                    "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+                    "insider": null,
+                    "isContract": true,
+                    "locked": null,
+                    "pct": 7.63,
+                    "tag": null
+                },
+                {
+                    "address": "0xb026ba5501c9fcdb5b4b746c37e349cd61b81b22",
+                    "insider": null,
+                    "isContract": false,
+                    "locked": null,
+                    "pct": 3.75,
+                    "tag": null
+                },
+                {
+                    "address": "0x8da91a6298ea5d1a8bc985e99798fd0a0f05701a",
+                    "insider": null,
+                    "isContract": false,
+                    "locked": null,
+                    "pct": 3.74,
+                    "tag": null
+                },
+                {
+                    "address": "0xf76f5123c6b1c49c21adc8903cc571bd875eea4b",
+                    "insider": null,
+                    "isContract": false,
+                    "locked": null,
+                    "pct": 1.89,
+                    "tag": null
+                },
+                {
+                    "address": "0xfa9b1c421ea3fb9974ef155729304f8d3a8c0294",
+                    "insider": null,
+                    "isContract": false,
+                    "locked": null,
+                    "pct": 1.89,
+                    "tag": null
+                },
+                {
+                    "address": "0xf747d90a25310d437bcc11fe69c01cdd14794afc",
+                    "insider": null,
+                    "isContract": false,
+                    "locked": null,
+                    "pct": 1.89,
+                    "tag": null
+                },
+                {
+                    "address": "0xead133f856c70234e530723faf546d88a1baeef2",
+                    "insider": null,
+                    "isContract": false,
+                    "locked": null,
+                    "pct": 1.89,
+                    "tag": null
+                },
+                {
+                    "address": "0xe7a12de9afbcb35ec2b7223795702f2b44a80ed9",
+                    "insider": null,
+                    "isContract": false,
+                    "locked": null,
+                    "pct": 1.89,
+                    "tag": null
+                },
+                {
+                    "address": "0xe0126d34da4b8af7c1b99923171df011b7c79a4c",
+                    "insider": null,
+                    "isContract": false,
+                    "locked": null,
+                    "pct": 1.89,
+                    "tag": null
+                },
+                {
+                    "address": "0xcea96b6ad107915cc1ff2af723940e23d1d29527",
+                    "insider": null,
+                    "isContract": false,
+                    "locked": null,
+                    "pct": 1.89,
+                    "tag": null
+                }
+            ],
+            "totalHolders": 12600833
+        },
+        "liquidity": {
+            "reason": "No LP lock data from any keyless source for this token.",
+            "status": "unavailable"
+        },
+        "washTrading": {
+            "assessment": "No strong wash-trading pattern in the available aggregate metrics.",
+            "buySellImbalance24h": 0.24,
+            "note": "Full per-timeframe forensic detail is part of the Forensic tier.",
+            "source": "dexscreener_all_pairs",
+            "status": "ok",
+            "volumeLiquidityRatio24h": 2.42
+        }
+    },
+    "sources": {
+        "failed": [],
+        "used": [
+            "dexscreener",
+            "goplus",
+            "honeypot.is",
+            "sell_simulation"
+        ]
+    },
+    "summary": "USDC on base scores 92/100 \u2014 verdict SAFE (confidence 90%). Main risk drivers: liquidity depth ($84613); proxy contract (present). Our own eth_call sell simulation executed successfully. Heuristic analysis of public data \u2014 not financial advice.",
+    "summarySource": "template",
+    "symbol": "USDC",
+    "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+    "verdict": "SAFE"
+}

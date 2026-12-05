@@ -1,0 +1,53 @@
+# Radar402
+
+> Live token verdict + safety card API for AI agents, paid per call in USDC via the x402 protocol — no accounts, no API keys, no subscriptions. Send a token address, get a scored verdict card (0–100, banded SAFE → EXTREME RISK) built from live on-chain and security data (DexScreener, GoPlus, honeypot.is, RugCheck, public RPC). Analysis coverage: ethereum, base, arbitrum, optimism, polygon, bsc, avalanche, solana. Settlement networks: base, solana, polygon. Protocol: x402 v1 + v2, scheme "exact", asset USDC. Facilitators: PayAI; Coinbase CDP for Base v2.
+
+Base URL: https://pro.zero-orbit.online
+Machine-readable spec (free): https://pro.zero-orbit.online/openapi.json (OpenAPI 3, with x-payment-info matching the live 402 responses)
+Health (free): https://pro.zero-orbit.online/health
+Contact: hello@zero-orbit.online
+
+## How payment works
+
+Call any endpoint unpaid: the response is HTTP 402 with the full payment requirements — the v1 `accepts` array in the JSON body (all three settlement networks, prices in atomic USDC) plus the v2 PAYMENT-REQUIRED header. Pay with any x402 client and retry with the payment header; the answer arrives in the same round trip. Payments are verified and settled by the facilitators; funds go directly to the payTo wallets below — the server holds no keys and takes no custody. A token address is required (symbols are rejected in live mode). If every live source fails, the API returns a clearly marked degraded card (verdict "UNKNOWN", score null) — a score is never fabricated. A degraded premium report records one free compensating re-call for the same tier + chain + token within 24 hours.
+
+## Endpoints
+
+### POST /api/token-radar-score — verdict + safety card (micro)
+
+Request body (JSON): {"token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", "chain": "base"}
+`token` is the token contract address (EVM) or mint address (Solana); `chain` is one of ethereum | base | arbitrum | optimism | polygon | bsc | avalanche | solana.
+Returns: score 0–100, verdict band (≥75 SAFE, ≥55 CAUTION, ≥35 HIGH RISK, <35 EXTREME RISK), per-signal breakdown (honeypot & taxes, mint/freeze authority, holder concentration, liquidity, LP lock, deployer track record, insider clusters, sell simulation), sources and a confidence rating.
+Prices: Base $0.008 USDC · Solana $0.005 USDC · Polygon $0.004 USDC per call.
+Sample output (real): https://pro.zero-orbit.online/samples/sample-token-radar-score.json
+
+### POST /api/token-deep-report — Deep report (premium)
+
+Same request body as above. Everything in the micro card, plus holder analysis (top-25 table + distribution), a deployer dossier, LP lock detail with locker identities and unlock times, wash-trading headline metrics, contract deep checks (proxy / owner / privileges), a coverage & confidence section, and a narrative summary.
+Standard price: $0.20 USDC flat on Base · Solana · Polygon per call.
+Sample output (real): https://pro.zero-orbit.online/samples/sample-deep-report.json
+
+### POST /api/token-forensic-report — Forensic report (premium)
+
+Same request body as above. Everything in Deep, plus the full top-100 holder table with cluster grouping, a cross-chain deployer dossier, the LP add/remove movement timeline, and full wash-trading forensic detail per timeframe.
+Standard price: $0.80 USDC flat on Base · Solana · Polygon per call.
+Sample output (real): https://pro.zero-orbit.online/samples/sample-forensic-report.json
+
+> Temporary verification price (live, checked 2026-12-05): both premium endpoints are currently priced at $0.09 USDC per call on all three settlement networks (90000 atomic USDC in the live 402 / OpenAPI) while the premium listings pass PayAPI's funded verification. The standard prices above ($0.20 Deep / $0.80 Forensic) will be restored once the listings go live. The live 402 response is always the authoritative price — check it before paying.
+
+## Payment details (payTo)
+
+| Settlement network | USDC asset | payTo |
+|---|---|---|
+| Base | 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 | 0xAF7d3eAc06bEd94ACAdcab68c55Ea626d82D9915 |
+| Solana | EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v | AfRirTZ1gpb8W6Vfgx8vifFTovQhTLkUq7z1s8QsfNZg |
+| Polygon | 0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359 | 0xAF7d3eAc06bEd94ACAdcab68c55Ea626d82D9915 |
+
+## Links
+
+- [Landing page](https://pro.zero-orbit.online/): endpoints, prices, measured accuracy (95.2% overall on 126 labeled tokens; 90.0% recall on known-bad; 0% false alarms on established) and methodology
+- [OpenAPI spec](https://pro.zero-orbit.online/openapi.json)
+- [Radar402 on x402scan](https://www.x402scan.com/server/d8425b3f-37c3-40f3-a9dc-d186a29cf89c)
+- Client examples (JavaScript + Python): see the public `radar402` client-snippet repository (examples/call.mjs, examples/call.py)
+
+Scores are risk signals computed from public on-chain data, not financial advice.
