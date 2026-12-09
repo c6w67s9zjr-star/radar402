@@ -1,5 +1,7 @@
 # Radar402 — client examples
 
+[![Radar402 on x402-list](https://x402-list.com/badge/radar402.svg)](https://x402-list.com/services/radar402?utm_source=badge&utm_medium=referral&utm_campaign=embed)
+
 **Radar402** is a live pay-per-call x402 API: send a token address, get a scored
 token verdict + safety card (0–100, banded SAFE → EXTREME RISK) built from live
 on-chain and security data. No accounts, no API keys — your agent pays per call
