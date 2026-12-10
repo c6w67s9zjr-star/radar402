@@ -78,3 +78,7 @@ EVM_PRIVATE_KEY=0x… python examples/call.py
 - [`samples/sample-deep-report.json`](samples/sample-deep-report.json) — Deep report for USDC on Base
 
 Scores are risk signals computed from public on-chain data, not financial advice.
+
+## Free token checks on Telegram
+
+Prefer chat over API calls? [@ZeroOrbit402Bot](https://t.me/ZeroOrbit402Bot?start=gh_radar) runs the Radar402 safety verdict + the Smart402 smart-money view as a free Telegram bot — paste any Solana or EVM contract in DM, or [add the bot to your group](https://t.me/ZeroOrbit402Bot?startgroup) for in-chat checks.
